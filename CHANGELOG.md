@@ -2,6 +2,15 @@
 
 All notable changes to this recipe. Dates are `YYYY-MM-DD`.
 
+## 1.0.4 — 2026-12-26
+
+### Changed
+
+- **It has now been played on an Xbox Series S, and it runs well.** The README used to say that console
+  had never been tried, because it had not. It is the same package as on the Series X, with nothing
+  changed for it. The build played there has the game's text in Spanish, and nothing was measured
+  on it. The recipe is the same as in 1.0.3.
+
 ## 1.0.3 — 2026-11-03
 
 ### Changed

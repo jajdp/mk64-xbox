@@ -1,21 +1,21 @@
 # Mario Kart 64 en la Xbox — la receta, sin código
 
 Cómo llevar la decompilación [SpaghettiKart](https://github.com/HarbourMasters/SpaghettiKart) de
-*Mario Kart 64* a una **Xbox Series X en modo desarrollador**.
+*Mario Kart 64* a una **Xbox Series X o Series S en modo desarrollador**.
 
 *(English: [README.md](README.md))*
 
-Se juega en dos consolas desde el 2026-09-05.
+Se juega en una Xbox Series X desde el 2026-09-05, y en una Series S desde diciembre de 2026.
 
 ## En qué consola se probó
 
-**En una Xbox Series X**, en modo desarrollador. Las dos consolas en las que se construyó y se probó esto
-son Series X, así que es el único hardware al que se refiere cualquier cosa que se afirme aquí.
+**En una Xbox Series X y en una Xbox Series S**, las dos en modo desarrollador.
 
-**En una Series S no se ha probado nunca, ni una vez.** Es otra máquina: menos memoria disponible para un
-juego y una GPU más floja. Puede que funcione en una, puede que vaya más despacio, o puede que no
-arranque; nada de aquí se ha medido en ella. Si lo ejecutas en una Series S, lo que obtengas no es lo que
-dice este README, y ninguna de las cifras de aquí es una promesa sobre esa consola.
+- **Series X** — donde se construyó y se midió. Toda cifra de aquí que no nombre una consola sale de
+  esta.
+- **Series S** — jugado con mando en diciembre de 2026, y **va bien**: es el mismo paquete, sin cambiar
+  nada para esta consola. Allí no se ha medido nada. La versión jugada lleva los textos del juego en
+  español; el port que hay debajo es este.
 
 ## Lee esto primero: aquí no hay casi nada, y es a propósito
 
