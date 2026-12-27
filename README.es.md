@@ -37,7 +37,7 @@ publicar código ajeno sin licencia.
 |---|---|
 | `docs/INSTALL.es.md` | La secuencia, de punta a punta, con el lado de la consola |
 | `docs/HOW-IT-WORKS.es.md` | Por qué DX11 y no Mesa, y qué cambia reempaquetar con tu propia identidad |
-| `docs/ASSETS.es.md` | Los trece mosaicos y sus medidas |
+| `docs/ASSETS.es.md` | Los cinco mosaicos que puedes cambiar, y sus medidas |
 | `package/Package.appxmanifest` | El manifiesto, con la identidad en `CHANGE-ME` |
 
 ## Qué hace falta antes
@@ -45,16 +45,19 @@ publicar código ajeno sin licencia.
 | | |
 |---|---|
 | El fork de UWP | [dhakaaas1/spaghettikart-xbox](https://github.com/dhakaaas1/spaghettikart-xbox) |
-| Tu propia ROM | El proyecto extrae sus datos él mismo, en tu máquina |
-| Visual Studio 2022 | Con la carga de trabajo de C++ para UWP |
+| Tu propia ROM | En un disco USB: el juego saca de ella sus datos él mismo, en la consola |
+| Git y Visual Studio 2022 | Con **Desktop development with C++** y **Universal Windows Platform tools** |
 | Una Xbox en modo desarrollador | Y un certificado para firmar |
 
 ## Lo que hace la consola y no hace un escritorio
 
 - **No reemplaza un paquete por otro de la misma versión**: cada ciclo necesita un número nuevo, o
   instalas y luego ejecutas la compilación vieja.
-- La carpeta de datos de la app **no existe hasta que la app ha corrido una vez**.
-- Los archivos subidos **dentro de un `.zip`** quedan con permisos que el AppContainer no puede leer.
+- **La partida se va con la versión que tienes instalada.** Este juego la guarda en la carpeta de esa
+  versión, no en la de datos de la app. En [`docs/INSTALL.es.md`](docs/INSTALL.es.md) §6 está cómo
+  conservarla, y por qué no instalar una versión más nueva encima.
+- El juego **no ve una carpeta de un disco USB** hasta que las apps de la consola tienen permiso en ella.
+- Registrado como **App** y no como **Game**, se queda sin memoria al leer la ROM.
 - **Sin usuario conectado**, un paquete se instala y al abrirlo no pasa nada — que se parece
   exactamente a un paquete roto.
 
@@ -64,9 +67,15 @@ publicar código ajeno sin licencia.
 
 | Qué hace | Quién lo hizo | Licencia |
 |---|---|---|
-| **[SpaghettiKart](https://github.com/HarbourMasters/SpaghettiKart)** — el port a PC de *Mario Kart 64* | **HarbourMasters** | none declared |
-| **[spaghettikart-xbox](https://github.com/dhakaaas1/spaghettikart-xbox)** — el port UWP a Xbox de SpaghettiKart | **dhakaaas1** | none declared |
-| **[Mesa](https://mesa3d.org)** — la implementación de OpenGL que se usa en la consola | the **Mesa** contributors | MIT |
+| **[SpaghettiKart](https://github.com/HarbourMasters/SpaghettiKart)** — el port a PC de *Mario Kart 64* | **HarbourMasters** | ninguna declarada |
+| **[spaghettikart-xbox](https://github.com/dhakaaas1/spaghettikart-xbox)** — el port UWP a Xbox de SpaghettiKart | **dhakaaas1** | ninguna declarada |
+| **[libultraship](https://github.com/Kenix3/libultraship)** — lo que hace de Nintendo 64: gráficos, sonido y mandos | **Kenix3** y colaboradores | MIT |
+| **[Torch](https://github.com/HarbourMasters/Torch)** — convierte la ROM en el archivo que lee el juego | **Lywx** y colaboradores | MIT |
+| **[uwp-dep](https://github.com/worleydl/uwp-dep)** — SDL2, GLFW, libuwp y [Mesa](https://mesa3d.org), hechas para UWP. El paquete lleva Mesa aunque este juego dibuja por DX11 | las reúne **Daniel Worley**; Mesa para UWP, de **aerisarn** | cada una la suya: zlib, zlib, zlib y MIT. Lleva además `dxil.dll`, de Microsoft, con las condiciones de Microsoft |
+| **[SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB)** — los mandos que reconoce | sus colaboradores | zlib |
+| **[Montserrat](https://github.com/JulietaUla/Montserrat)**, **[Inconsolata](https://github.com/cyrealtype/Inconsolata)** y **[Press Start 2P](https://github.com/codeman38/PressStart2P)** — letras del menú del port | sus autores | SIL OFL 1.1 |
+| **Fipps** — otra de sus letras | **Stefanie Koerner** (pheist) | su archivo dice «all rights reserved» |
+| **Las bibliotecas con las que se compila el juego** — Dear ImGui, spdlog, fmt, nlohmann-json, libzip, zlib, bzip2, tinyxml2, yaml-cpp, toml++, GLEW, libpng, libogg, libvorbis, SDL2_net, Monocypher, dr_libs, stb, thread-pool y Prism | sus autores | MIT, BSD, zlib, libpng o dominio público; el texto de cada una viene con ella al descargarla |
 
 **La receta de empaquetado, las herramientas y esta documentación** son de **Recompilaciones**.
 

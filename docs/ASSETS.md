@@ -1,4 +1,4 @@
-# Package tiles — the thirteen files you supply
+# Package tiles — the five files you can replace
 
 *(Español: [ASSETS.es.md](ASSETS.es.md))*
 
@@ -6,39 +6,27 @@ This repository ships **no artwork**. The tiles on the real console were made fr
 own art, which belongs to Nintendo, so they are not here and `package/Assets/` is empty on purpose
 ([`../NOTICE.md`](../NOTICE.md)).
 
-You put thirteen PNG files in a folder of your own and pass it with `--tiles`.
-`package_uwp.ps1` checks all thirteen by name and by PNG header, and stops with the list of what is
-missing rather than building a package the console shows with no icon.
-
-## The thirteen, with the sizes that were used
+**You do not need any for the game to work**: the fork brings its own. To use yours, replace these
+five in `C:\mk64\vs2022-uwp\uwp\UwpAssets\`, **with the same name and the same size**, before you
+build:
 
 | File | Size | What the console does with it |
 |---|---|---|
-| `Square150x150Logo.png` | 150×150 | **The tile you actually see** in My games & apps |
-| `Square150x150Logo.scale-200.png` | 300×300 | The same at 200% scale, which is what a 4K dashboard picks |
-| `SplashScreen.png` | 620×300 | **The loading screen**, the other image you really see |
-| `SplashScreen.scale-200.png` | 1240×600 | The same at 200% |
-| `Square44x44Logo.png` | 44×44 | Small icon, in lists |
-| `Square44x44Logo.scale-200.png` | 88×88 | The same at 200% |
+| `Square150x150Logo.scale-200.png` | 300×300 | **The tile you actually see** in My games & apps |
+| `Square44x44Logo.scale-200.png` | 88×88 | Small icon, in lists |
 | `Square44x44Logo.targetsize-24_altform-unplated.png` | 24×24 | Small icon with no plate behind it |
 | `StoreLogo.png` | 50×50 | The `<Logo>` in the manifest |
-| `StoreLogo.scale-200.png` | 100×100 | The same at 200% |
-| `LockScreenLogo.png` | 24×24 | Declared for completeness; a console does not use it |
-| `LockScreenLogo.scale-200.png` | 48×48 | Idem |
-| `Wide310x150Logo.png` | 310×150 | The wide tile: declared in the manifest, **not drawn** by the console |
-| `Wide310x150Logo.scale-200.png` | 620×300 | Idem |
+| `LockScreenLogo.scale-200.png` | 48×48 | A console does not use it |
 
-Only two of them matter visually: `Square150x150Logo` and `SplashScreen`. The rest exist because
-the manifest names them and the packaging step indexes them.
+The project names those five one by one, so any other image left in that folder does not go into the
+package. There is no loading screen to replace: the fork's manifest does not declare one.
 
 ## Making them
 
-Any image editor will do. Three things that are easy to get wrong:
+Any image editor will do. Two things that are easy to get wrong:
 
 - **PNG, with real transparency where you want it.** `BackgroundColor` in the manifest is
   `transparent`, so the tile shows the dashboard behind whatever is transparent in your image.
-- **The `.scale-200` files are a separate image at double the size**, not the same file renamed.
-  `makepri` indexes them as alternatives and the console picks per display.
 - **Exact sizes.** The console does not rescale them for you; an odd size shows up cropped or
   padded.
 

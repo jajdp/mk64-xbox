@@ -37,7 +37,7 @@ would mean publishing someone else's unlicensed code.
 |---|---|
 | `docs/INSTALL.md` | The sequence, end to end, including the console side |
 | `docs/HOW-IT-WORKS.md` | Why DX11 and not Mesa, and what repackaging with your own identity changes |
-| `docs/ASSETS.md` | The thirteen tiles and their sizes |
+| `docs/ASSETS.md` | The five tiles you can replace, and their sizes |
 | `package/Package.appxmanifest` | The manifest, identity blanked to `CHANGE-ME` |
 
 ## What you need first
@@ -45,16 +45,19 @@ would mean publishing someone else's unlicensed code.
 | | |
 |---|---|
 | The UWP fork | [dhakaaas1/spaghettikart-xbox](https://github.com/dhakaaas1/spaghettikart-xbox) |
-| Your own ROM | The project extracts its assets itself, on your machine |
-| Visual Studio 2022 | With the C++ UWP workload |
+| Your own ROM | On a USB drive: the game makes its data from it itself, on the console |
+| Git and Visual Studio 2022 | With **Desktop development with C++** and **Universal Windows Platform tools** |
 | An Xbox in Developer Mode | And a certificate to sign with |
 
 ## What the console does that a desktop does not
 
 - It **will not replace a package with another of the same version**: every cycle needs a new
   version number, or you install and then run the old build.
-- The app's data folder **does not exist until the app has run once**.
-- Files uploaded **inside a `.zip`** come out with permissions the AppContainer cannot read.
+- **The save goes away with the version you have installed.** This game keeps it in that version's folder,
+  not in the app's data folder. [`docs/INSTALL.md`](docs/INSTALL.md) §6 says how to keep it, and why not
+  to install a newer version on top.
+- The game **does not see a folder on a USB drive** until the console's apps have permission on it.
+- Registered as an **App** and not as a **Game**, it runs out of memory reading the ROM.
 - **With no user signed in**, a package installs and then does nothing when opened — which looks
   exactly like a broken package.
 
@@ -66,7 +69,13 @@ would mean publishing someone else's unlicensed code.
 |---|---|---|
 | **[SpaghettiKart](https://github.com/HarbourMasters/SpaghettiKart)** — the *Mario Kart 64* PC port | **HarbourMasters** | none declared |
 | **[spaghettikart-xbox](https://github.com/dhakaaas1/spaghettikart-xbox)** — the Xbox UWP port of SpaghettiKart | **dhakaaas1** | none declared |
-| **[Mesa](https://mesa3d.org)** — the OpenGL implementation used on the console | the **Mesa** contributors | MIT |
+| **[libultraship](https://github.com/Kenix3/libultraship)** — what replaces the Nintendo 64: graphics, sound and controllers | **Kenix3** and contributors | MIT |
+| **[Torch](https://github.com/HarbourMasters/Torch)** — turns the ROM into the archive the game reads | **Lywx** and contributors | MIT |
+| **[uwp-dep](https://github.com/worleydl/uwp-dep)** — SDL2, GLFW, libuwp and [Mesa](https://mesa3d.org), built for UWP. The package carries Mesa although this game draws through DX11 | put together by **Daniel Worley**; Mesa for UWP, by **aerisarn** | each its own: zlib, zlib, zlib and MIT. It also carries Microsoft's `dxil.dll`, under Microsoft's terms |
+| **[SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB)** — the controllers it recognizes | its contributors | zlib |
+| **[Montserrat](https://github.com/JulietaUla/Montserrat)**, **[Inconsolata](https://github.com/cyrealtype/Inconsolata)** and **[Press Start 2P](https://github.com/codeman38/PressStart2P)** — typefaces of the port's menu | their authors | SIL OFL 1.1 |
+| **Fipps** — another of its typefaces | **Stefanie Koerner** (pheist) | its file says "all rights reserved" |
+| **The libraries the game is built with** — Dear ImGui, spdlog, fmt, nlohmann-json, libzip, zlib, bzip2, tinyxml2, yaml-cpp, toml++, GLEW, libpng, libogg, libvorbis, SDL2_net, Monocypher, dr_libs, stb, thread-pool and Prism | their authors | MIT, BSD, zlib, libpng or public domain; the text of each one comes with it when it is downloaded |
 
 **The packaging recipe, the tooling and this documentation** are by **Recompilaciones**.
 

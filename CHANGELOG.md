@@ -2,6 +2,30 @@
 
 All notable changes to this recipe. Dates are `YYYY-MM-DD`.
 
+## 1.0.5 — 2026-12-27
+
+### Fixed
+
+- **The guide was wrong about where things go, and following it could cost you your save.** It is not in
+  the app's data folder but in the one of the version you have installed, so it goes away with that
+  version. There is a new section on how to keep it, and on why not to install a newer version on top of
+  the old one.
+- **The ROM is not uploaded to the console.** It goes on a USB drive, in a folder that apps have permission
+  on, and the game asks for it the first time. The guide said to upload the data to a folder that this game
+  never reads.
+- **The tiles are five, not thirteen**, and they replace the fork's. The guide named a packaging script that
+  this repository has never had.
+- The clone did not bring the submodules, without which nothing builds. It does now, and it is on the
+  commit the package on the consoles was built from, `86be3b8`.
+
+### Added
+
+- The build commands, including how to sign the package with your own certificate, and what the PC needs. The guide used to
+  send you to the fork's instructions for all of that. Followed on 2026-12-27 from an empty folder up to the finished package,
+  which has the same files as the one on the consoles. It has not been installed on one.
+- In the credits, everything that travels in the package: libultraship, Torch, SDL2, GLFW, libuwp, `dxil.dll`, the list of
+  controllers, the typefaces of the menu and the libraries the game is built with, each with its license.
+
 ## 1.0.4 — 2026-12-26
 
 ### Changed

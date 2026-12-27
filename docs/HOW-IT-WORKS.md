@@ -23,15 +23,15 @@ console in Developer Mode:
 
 - the console has to trust the **signature**, and a certificate you made yourself is one it will
   accept while a stranger's is not;
-- the **package family** — name plus publisher — is what the console hangs the app's data folder
-  off. Change it later and the game is, as far as the console is concerned, a different game with an
-  empty save folder, while the old one stays installed.
+- the **package family** — name plus publisher — is how the console knows that a newer version is the
+  same game. Change it later and it is, as far as the console is concerned, a different game with no
+  save, while the old one stays installed.
 
 So: pick the name once, sign with your own certificate, and keep both.
 
 ## What the console does that a desktop does not
 
 Four things, all of which look like a broken build: it will not replace a package with another of
-the same version; the app's data folder does not exist until the app has run once; files uploaded
-inside a `.zip` come out unreadable to the AppContainer; and with no user signed in, a package
-installs and then does nothing. [`INSTALL.md`](INSTALL.md) has them as a table with what to do.
+the same version; with no user signed in, a package installs and then does nothing; a folder on a USB
+drive is invisible to the game until apps have permission on it; and a package registered as an App
+runs out of memory reading the ROM. [`INSTALL.md`](INSTALL.md) §5 has them as a table with what to do.
