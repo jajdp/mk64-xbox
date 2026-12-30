@@ -1,0 +1,48 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Mario Kart 64",
+  "wikidata": "Q1046604",
+  "system": "N64",
+  "type": "port",
+  "original": {
+    "region": "USA",
+    "serial": "NUS-NKTE-USA",
+    "sha1": "579c48e211ae952530ffc8738709f078d5dd215e",
+    "crc32": "434389c1",
+    "size": 12582912
+  },
+  "project": "SpaghettiKart for Xbox: recipe for the UWP port",
+  "status": "playable",
+  "targets": [
+    "Xbox Series"
+  ],
+  "toolchain": "Libultraship",
+  "approach": "Recipe to build, package and install dhakaaas1's UWP port, made on SpaghettiKart.",
+  "started": "2026-09-05",
+  "maintainers": [
+    {
+      "name": "jajdp",
+      "link": "https://github.com/jajdp"
+    }
+  ],
+  "links": [
+    {
+      "label": "Original UWP port",
+      "url": "https://github.com/dhakaaas1/spaghettikart-xbox"
+    },
+    {
+      "label": "Original project",
+      "url": "https://github.com/HarbourMasters/SpaghettiKart"
+    }
+  ],
+  "help": [
+    "Finish every cup and report how it went"
+  ],
+  "tags": [
+    "xbox",
+    "uwp",
+    "dev-mode",
+    "racing"
+  ],
+  "notes": "The Xbox port is not ours: it is by dhakaaas1, on top of SpaghettiKart, by Harbour Masters. This repository has the recipe to build, package and install it, with no code and no executables. It has been played with a controller on Series X since September 2026 and on Series S since December. Still to check: the whole game."
+}
